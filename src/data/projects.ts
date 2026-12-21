@@ -3,7 +3,8 @@ export interface Project {
   title: string;
   description: string;
   tech: string[];
-  github: string;
+  github?: string;
+  status?: string;
   live?: string;
   stars?: number;
   featured?: boolean;
@@ -17,7 +18,7 @@ export interface Category {
   projects: Project[];
 }
 
-export const categories: Category[] = [
+const catalogCategories: Category[] = [
   {
     id: 'ai-ml',
     label: 'AI & Machine Learning',
@@ -335,7 +336,7 @@ export const categories: Category[] = [
       {
         id: 'sambhav30',
         title: 'SAMBHAV 3.0',
-        description: 'Hackathon project built for SAMBHAV 3.0 — a social impact platform addressing rural connectivity and digital literacy.',
+        description: 'React and Vite website for the college techfest, with an event catalogue, event detail pages, and a leaderboard.',
         tech: ['JavaScript', 'React', 'Node.js', 'Hackathon'],
         github: 'https://github.com/JSR2406/SAMBHAV3.0',
         live: 'https://sambhav-3-0-kappa.vercel.app',
@@ -361,5 +362,191 @@ export const categories: Category[] = [
   },
 ];
 
-export const allProjects = categories.flatMap(c => c.projects);
-export const featuredProjects = allProjects.filter(p => p.featured);
+const currentProjects: (Project & { category: string })[] = [
+  {
+    "id": "market-research-agent",
+    "title": "Your AI Business Saathi",
+    "status": "Public source",
+    "description": "Turns a business brief into a source-backed advisory. A LangGraph workflow plans research, gathers evidence, drafts findings, and routes revisions; FastAPI streams progress over WebSockets.",
+    "tech": [
+      "Python",
+      "LangGraph",
+      "LangChain",
+      "FastAPI",
+      "Next.js",
+      "WebSockets"
+    ],
+    "github": "https://github.com/JSR2406/Market-Research-Agent-",
+    "live": "https://market-research-agent-neon.vercel.app",
+    "featured": true,
+    "category": "ai-ml"
+  },
+  {
+    "id": "meetflow",
+    "title": "MeetFlow | AI Meeting Workspace",
+    "status": "Public source",
+    "description": "A meeting workspace with structured notes, a task planner, and AI-assisted summaries and action-item extraction when a provider is configured.",
+    "tech": [
+      "TypeScript",
+      "Next.js",
+      "Supabase",
+      "PostgreSQL",
+      "Vitest"
+    ],
+    "github": "https://github.com/JSR2406/MeetFlow-AI-Powered-Interactive-Meeting-Intelligence-Platform",
+    "live": "https://meetflow-copilot-jsr2406.vercel.app",
+    "featured": true,
+    "category": "ai-ml"
+  },
+  {
+    "id": "skills-bridge",
+    "title": "SkillsBridge | Mentorship Platform",
+    "status": "Public source",
+    "description": "A mentorship and peer-learning platform for mentor discovery, scheduling, and video sessions. Top 10 finalist at DevFusion with SkillsBridge.",
+    "tech": [
+      "TypeScript",
+      "Next.js",
+      "Firebase",
+      "Firestore",
+      "Razorpay",
+      "Jitsi"
+    ],
+    "github": "https://github.com/JSR2406/Skills-Bridge-",
+    "featured": true,
+    "category": "web-apps"
+  },
+  {
+    "id": "gtm-engine",
+    "title": "GTM Engine | Sales Operations MVP",
+    "status": "Private prototype",
+    "description": "A dry-run CRM workflow for HubSpot CSV intake, duplicate handling, opt-out suppression, and human approval of outreach drafts. Tested using fictional data; live sending is disabled.",
+    "tech": [
+      "Python",
+      "FastAPI",
+      "CSV",
+      "Docker",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "featured": true,
+    "category": "ai-ml"
+  },
+  {
+    "id": "ventureos",
+    "title": "VentureOS | Startup Intelligence",
+    "status": "Private prototype",
+    "description": "A research workspace that matches founder questions with public economic data and support programmes. Uses in-memory hybrid retrieval and returns source-linked recommendations.",
+    "tech": [
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "TF-IDF",
+      "MiniLM",
+      "Next.js"
+    ],
+    "featured": true,
+    "category": "ai-ml"
+  },
+  {
+    "id": "verifilm",
+    "title": "VerifiLM | Language Model Evaluation",
+    "status": "Private prototype",
+    "description": "Fine-tuned DistilBERT with LoRA for natural language inference. Compared predictions against labelled SNLI development examples with accuracy and macro-F1 and documented error cases.",
+    "tech": [
+      "Python",
+      "PyTorch",
+      "Transformers",
+      "DistilBERT",
+      "LoRA",
+      "scikit-learn"
+    ],
+    "featured": true,
+    "category": "ai-ml"
+  },
+  {
+    "id": "ai-receipt",
+    "title": "AI Receipt Assistant",
+    "status": "Public source",
+    "description": "Extracts merchant, line-item and total information from receipt images, categorises expenses, and summarises spending.",
+    "tech": [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "AI Vision",
+      "OCR"
+    ],
+    "github": "https://github.com/JSR2406/AI-Receipt-Assistant-",
+    "live": "https://ai-receipt-assistant.vercel.app",
+    "featured": false,
+    "category": "ai-ml"
+  },
+  {
+    "id": "customer-service-agent",
+    "title": "SunStore AI | Retail Support Agent",
+    "status": "Public source",
+    "description": "A retail-assistant prototype with intent routing, product search, and session context for a conversational storefront.",
+    "tech": [
+      "Python",
+      "FastAPI",
+      "Next.js",
+      "Supabase"
+    ],
+    "github": "https://github.com/JSR2406/Customer-Service-Agent-",
+    "featured": false,
+    "category": "ai-ml"
+  },
+  {
+    "id": "zoolingo",
+    "title": "ZooLingo | Audio Classification Prototype",
+    "status": "Public source",
+    "description": "Explores audio classification and confidence-based abstention. Low-confidence predictions are withheld rather than presented as reliable animal behaviour interpretations.",
+    "tech": [
+      "Python",
+      "PyTorch",
+      "Librosa",
+      "Torchaudio",
+      "FastAPI"
+    ],
+    "github": "https://github.com/JSR2406/zoolingo-",
+    "live": "https://zoolingo-deploy.vercel.app",
+    "featured": false,
+    "category": "ai-ml"
+  },
+  {
+    "id": "zyloscore",
+    "title": "ZyloScore | AI Product",
+    "status": "Product work",
+    "description": "Co-founded, built, and validated an AI product, from feature development to first-week launch feedback.",
+    "tech": [
+      "AI product development",
+      "MVP validation"
+    ],
+    "featured": true,
+    "category": "web-apps"
+  },
+  {
+    "id": "spidoai",
+    "title": "SpidoAI | EV Field Intelligence",
+    "status": "Industry work",
+    "description": "Founder’s Office work on EV market research, competitor benchmarking, and turning customer signals into product and go-to-market briefs.",
+    "tech": [
+      "Customer research",
+      "Competitive intelligence",
+      "Business analysis"
+    ],
+    "featured": true,
+    "category": "ai-ml"
+  }
+];
+
+const updatedIds = new Set(currentProjects.map(project => project.id));
+export const categories = catalogCategories.map(category => ({
+  ...category,
+  projects: [
+    ...currentProjects.filter(project => project.category === category.id),
+    ...category.projects.filter(project => !updatedIds.has(project.id)).map(project => ({ ...project, featured: false })),
+  ],
+}));
+export const allProjects = categories.flatMap(category => category.projects);
+const featuredOrder = ["market-research-agent","meetflow","skills-bridge","gtm-engine","verifilm","ventureos","zyloscore","spidoai"];
+export const featuredProjects = featuredOrder.map(id => allProjects.find(project => project.id === id)!);
