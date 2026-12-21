@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
-import { categories, featuredProjects, allProjects } from './data/projects';
+import { categories, featuredProjects, allProjects, publicDemoCount } from './data/projects';
 
 const LANG_COLORS: Record<string, string> = {
   TypeScript: '#4d9de0',
@@ -331,10 +331,10 @@ function XIcon() {
   );
 }
 
-type FilterType = 'all' | 'ai-ml' | 'web-apps' | 'creative-3d' | 'hackathons' | 'featured';
+type FilterType = 'all' | 'ai-ml' | 'web-apps' | 'creative-3d' | 'hackathons' | 'featured' | 'demos';
 
 export default function App() {
-  const [activeFilter, setActiveFilter] = useState<FilterType>('featured');
+  const [activeFilter, setActiveFilter] = useState<FilterType>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeSection, setActiveSection] = useState('projects');
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -380,30 +380,25 @@ export default function App() {
   };
 
   const filteredCategories = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    const matches = (project: (typeof allProjects)[number]) =>
+      !query || [project.title, project.description, ...project.tech]
+        .some(value => value.toLowerCase().includes(query));
+
     if (activeFilter === 'featured') {
-      return [{
-        id: 'featured',
-        label: 'Featured Projects',
-        icon: '⭐',
-        color: 'from-amber-500 to-yellow-500',
-        projects: featuredProjects.filter(p =>
-          !searchQuery || p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          p.tech.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()))
-        ),
-      }];
+      const projects = featuredProjects.filter(matches);
+      return projects.length ? [{ id: 'featured', label: 'Featured Projects', icon: '⭐', projects }] : [];
     }
+
     return categories
-      .filter(c => activeFilter === 'all' || c.id === activeFilter)
-      .map(c => ({
-        ...c,
-        projects: c.projects.filter(p =>
-          !searchQuery || p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          p.tech.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()))
+      .filter(category => ['all', 'demos'].includes(activeFilter) || category.id === activeFilter)
+      .map(category => ({
+        ...category,
+        projects: category.projects.filter(project =>
+          matches(project) && (activeFilter !== 'demos' || (project.live && !project.demoRequiresSignIn))
         ),
       }))
-      .filter(c => c.projects.length > 0);
+      .filter(category => category.projects.length > 0);
   }, [activeFilter, searchQuery]);
 
   const totalVisible = filteredCategories.reduce((a, c) => a + c.projects.length, 0);
@@ -507,7 +502,7 @@ export default function App() {
             <div className="section-label">01 / Portfolio</div>
             <h2 className="section-title">Project <span>Explorer</span></h2>
             <p className="section-desc">
-              Start with featured work, or explore the full catalog by category and technology.
+              Browse the full catalog, narrow it by technology, or switch to public demos. A demo link can still require API configuration for some features.
             </p>
           </div>
 
@@ -532,6 +527,7 @@ export default function App() {
             {([
               ['all', '🗂️ All', allProjects.length],
               ['featured', '⭐ Featured', featuredProjects.length],
+              ['demos', 'Public demos', publicDemoCount],
               ['ai-ml', '🤖 AI & ML', categories.find(c => c.id === 'ai-ml')!.projects.length],
               ['web-apps', '🌐 Web Apps', categories.find(c => c.id === 'web-apps')!.projects.length],
               ['creative-3d', '✨ Creative 3D', categories.find(c => c.id === 'creative-3d')!.projects.length],
@@ -584,9 +580,6 @@ export default function App() {
                           {cat.icon}
                         </div>
                         <div className="card-links">
-                          {project.live && (
-                            <span className="live-badge"><VercelIcon /> Demo</span>
-                          )}
                           {project.github && (
                           <a
                             href={project.github}
@@ -603,10 +596,10 @@ export default function App() {
                             <button
                               className="card-link card-link-live"
                               title="Open demo preview"
-                              aria-label={`Preview ${project.title}`}
+                              aria-label={`${project.demoRequiresSignIn ? 'Sign in to' : 'Preview'} ${project.title}`}
                               onClick={() => openPreview(project.title, project.live!)}
                             >
-                              <ExternalIcon /> <span className="card-link-label">Live</span>
+                              <ExternalIcon /> <span className="card-link-label">{project.demoRequiresSignIn ? 'Sign in' : 'Demo'}</span>
                             </button>
                           )}
                         </div>

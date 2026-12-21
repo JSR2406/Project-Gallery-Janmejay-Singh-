@@ -6,6 +6,7 @@ export interface Project {
   github?: string;
   status?: string;
   live?: string;
+  demoRequiresSignIn?: boolean;
   stars?: number;
   featured?: boolean;
 }
@@ -40,7 +41,7 @@ const catalogCategories: Category[] = [
         description: 'Multi-agent AI framework enabling autonomous task execution, tool use, and complex reasoning chains. Featured on profile.',
         tech: ['Python', 'LangChain', 'OpenAI', 'Multi-Agent'],
         github: 'https://github.com/JSR2406/AGENTIC-AI-',
-        live: 'https://autonomous-agent-api.vercel.app',
+        status: 'Source only',
         stars: 1,
         featured: true,
       },
@@ -156,7 +157,7 @@ const catalogCategories: Category[] = [
         description: 'Functional epidemic spread models (SIR, SEIR) for disease simulation and public health analysis.',
         tech: ['Python', 'NumPy', 'Matplotlib', 'Epidemiology'],
         github: 'https://github.com/JSR2406/EPISPY-FUNCTIONAL-MODELS',
-        live: 'https://epispy-demo-7rg8.vercel.app',
+        status: 'Source only',
       },
       {
         id: 'studenthub',
@@ -204,6 +205,7 @@ const catalogCategories: Category[] = [
         tech: ['TypeScript', 'Next.js', 'Stripe', 'PostgreSQL'],
         github: 'https://github.com/JSR2406/E-commerce-store-',
         live: 'https://ecommerce-store-invicis-projects.vercel.app',
+        demoRequiresSignIn: true,
       },
       {
         id: 'roomfinder',
@@ -283,6 +285,7 @@ const catalogCategories: Category[] = [
         tech: ['HTML', 'CSS', 'JavaScript'],
         github: 'https://github.com/JSR2406/To-do-list-application-',
         live: 'https://to-do-list-application-rho-mocha.vercel.app',
+        demoRequiresSignIn: true,
       },
     ],
   },
@@ -348,7 +351,7 @@ const catalogCategories: Category[] = [
         description: 'Updated 2025 edition of the SAMBHAV hackathon submission with enhanced features and expanded scope.',
         tech: ['Hackathon', 'Social Impact'],
         github: 'https://github.com/JSR2406/SAMBHAV3-2025',
-        live: 'https://sambhav3-0-techfest-2025-invicis-projects.vercel.app',
+        status: 'Source only',
       },
       {
         id: 'gdg-hackathon',
@@ -363,6 +366,15 @@ const catalogCategories: Category[] = [
 ];
 
 const currentProjects: (Project & { category: string })[] = [
+  {
+    id: 'roadguard',
+    title: 'RoadGuard | Road-Hazard Simulation',
+    category: 'web-apps',
+    status: 'Local tests passed',
+    description: 'A dashboard and simulator for reviewing synthetic pothole and animal-hazard reports, with a persistent Node.js and SQLite API. Validated in local tests; no live sensors or road-safety validation.',
+    tech: ['TypeScript', 'React', 'Vite', 'Node.js', 'SQLite', 'Vitest'],
+    github: 'https://github.com/JSR2406/roadguard',
+  },
   {
     "id": "market-research-agent",
     "title": "Your AI Business Saathi",
@@ -412,6 +424,8 @@ const currentProjects: (Project & { category: string })[] = [
       "Jitsi"
     ],
     "github": "https://github.com/JSR2406/Skills-Bridge-",
+    "live": "https://skillsbridge-jet.vercel.app",
+    "demoRequiresSignIn": true,
     "featured": true,
     "category": "web-apps"
   },
@@ -550,3 +564,5 @@ export const categories = catalogCategories.map(category => ({
 export const allProjects = categories.flatMap(category => category.projects);
 const featuredOrder = ["market-research-agent","meetflow","skills-bridge","gtm-engine","verifilm","ventureos","zyloscore","spidoai"];
 export const featuredProjects = featuredOrder.map(id => allProjects.find(project => project.id === id)!);
+
+export const publicDemoCount = allProjects.filter(project => project.live && !project.demoRequiresSignIn).length;
