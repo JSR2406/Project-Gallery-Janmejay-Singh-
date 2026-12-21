@@ -317,6 +317,68 @@ const CASE_STUDIES = [
   }
 ];
 
+const EXPERIENCE = [
+  {
+    "organization": "SpidoAI",
+    "role": "Founder’s Office · EV Intelligence",
+    "type": "Market & product research",
+    "period": "Present",
+    "work": [
+      "Research EV customer pain points, competitor positioning, and registration trends.",
+      "Turn cross-platform signals into source-checked briefs for product and go-to-market decisions."
+    ]
+  },
+  {
+    "organization": "ZyloScore",
+    "role": "Co-Founder · AI Product Engineering",
+    "type": "Startup product development",
+    "period": "Sep 2026 – Present",
+    "work": [
+      "Co-developed and validated an AI product, from feature development to its first release.",
+      "Reached 100+ organic users in the first week."
+    ]
+  },
+  {
+    "organization": "Creator Scout",
+    "role": "Founder’s Office Intern",
+    "type": "Startup internship",
+    "period": "2026",
+    "work": [
+      "Role focus: creator and brand research, outreach tracking, and product feedback."
+    ]
+  },
+  {
+    "organization": "Enginow",
+    "role": "Full-Stack Developer Intern",
+    "type": "Training and internship programme",
+    "period": "2026",
+    "work": [
+      "Completed full-stack development training and practical assignments. Completion certificate issued in August 2026."
+    ]
+  },
+  {
+    "organization": "Xylofy AI",
+    "role": "AI & Analytics Intern",
+    "type": "Internship",
+    "period": "Apr – May 2026",
+    "work": [
+      "Built Power BI dashboards using SQL joins and window functions.",
+      "Cleaned, labeled, and visualized a text dataset for sentiment analysis."
+    ]
+  },
+  {
+    "organization": "Sambhav 3.0",
+    "role": "Technical Lead · College Techfest",
+    "type": "Student leadership",
+    "period": "College techfest",
+    "work": [
+      "Coordinated a 10-member technical team building the event website.",
+      "Delivered the React/Vite event catalog, event pages, and leaderboard with the team."
+    ],
+    "link": "https://github.com/JSR2406/SAMBHAV3.0"
+  }
+];
+
 const HIGHLIGHT_TOOLS = ['Python', 'LangGraph', 'Next.js', 'FastAPI', 'PyTorch', 'Power BI', 'Docker'];
 
 function GitHubIcon() {
@@ -484,7 +546,7 @@ export default function App() {
       <nav className="nav">
         <a className="nav-logo" href="#home" aria-label="JSR portfolio home">JSR<span>.</span>dev</a>
         <div className="nav-links">
-          {[['work', 'Case studies'], ['projects', 'Projects'], ['skills', 'Skills'], ['services', 'Services'], ['contact', 'Contact']].map(([id, label]) => (
+          {[['work', 'Case studies'], ['projects', 'Projects'], ['experience', 'Experience'], ['skills', 'Skills'], ['services', 'Services'], ['contact', 'Contact']].map(([id, label]) => (
             <button key={id} className={`nav-link ${activeSection === id ? 'active' : ''}`} onClick={() => scrollTo(id)}>{label}</button>
           ))}
         </div>
@@ -501,7 +563,7 @@ export default function App() {
       {/* MOBILE NAV */}
       {mobileNavOpen && (
         <div className="mobile-nav" id="portfolio-mobile-nav">
-          {[['work', 'Case studies'], ['projects', '🗂️ Projects'], ['skills', '⚡ Skills'], ['services', '💼 Services'], ['contact', '📬 Contact']].map(([id, label]) => (
+          {[['work', 'Case studies'], ['projects', '🗂️ Projects'], ['experience', 'Experience'], ['skills', '⚡ Skills'], ['services', '💼 Services'], ['contact', '📬 Contact']].map(([id, label]) => (
             <button key={id} className="mobile-nav-link" onClick={() => scrollTo(id)}>{label}</button>
           ))}
           <a href="https://github.com/JSR2406" target="_blank" rel="noopener noreferrer" className="mobile-nav-link">
@@ -742,10 +804,32 @@ export default function App() {
           )}
         </section>
 
+        <section className="section experience-section" id="experience" aria-labelledby="experience-title">
+          <header className="section-header">
+            <div className="section-label">03 / Experience</div>
+            <h2 className="section-title" id="experience-title">Roles &amp; <span>Experience</span></h2>
+            <p className="section-desc">Startup product work, an analytics internship, and student technical leadership.</p>
+          </header>
+          <ol className="experience-list">
+            {EXPERIENCE.map(entry => (
+              <li key={entry.organization} className="experience-entry">
+                <div className="experience-meta"><span>{entry.period}</span><span>{entry.type}</span></div>
+                <article aria-label={`${entry.role} at ${entry.organization}`}>
+                  <h3>{entry.role}</h3>
+                  <p className="experience-org">{entry.organization}</p>
+                  <ul>{entry.work.map(task => <li key={task}>{task}</li>)}</ul>
+                  {entry.link && <a className="experience-link" href={entry.link} target="_blank" rel="noopener noreferrer">View the techfest website code <span aria-hidden="true">↗</span></a>}
+                </article>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+
         {/* SKILLS SECTION */}
         <section className="section" id="skills">
           <div className="section-header">
-            <div className="section-label">03 / Expertise</div>
+            <div className="section-label">04 / Expertise</div>
             <h2 className="section-title">Skills &amp; <span>Stack</span></h2>
             <p className="section-desc">Tools I use across AI systems, web apps, analytics, and delivery.</p>
           </div>
@@ -766,7 +850,7 @@ export default function App() {
       <section className="services-section" id="services">
         <div className="section" style={{ paddingBottom: 0 }}>
           <div className="section-header">
-            <div className="section-label">04 / Services</div>
+            <div className="section-label">05 / Services</div>
             <h2 className="section-title">Services &amp; <span>Pricing</span></h2>
             <p className="section-desc">Transparent, fixed pricing for every project size. Choose the plan that fits your needs — or mix &amp; match add-ons.</p>
           </div>
