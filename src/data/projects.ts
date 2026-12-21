@@ -367,6 +367,24 @@ const catalogCategories: Category[] = [
 
 const currentProjects: (Project & { category: string })[] = [
   {
+    id: 'studydistill',
+    title: 'StudyDistill | Source-Grounded Research',
+    category: 'ai-ml',
+    status: 'Local PDF workflow checked',
+    description: 'A research workspace for grounding questions in documents and links. The supplied PDF was extracted and chunked in a local test; hosted AI outputs require a configured provider and were not verified.',
+    tech: ['TypeScript', 'Next.js', 'React', 'Python', 'PDF.js'],
+    github: 'https://github.com/JSR2406/StudyDistill-',
+  },
+  {
+    id: 'orca-seasafety',
+    title: 'ORCA SeaSafety | Marine Dashboard',
+    category: 'hackathons',
+    status: 'Frontend build checked',
+    description: 'A Smart India Hackathon team prototype for exploring marine maps and sample telemetry. The frontend build passed; live feeds, alerts, and operational use were not verified.',
+    tech: ['Next.js', 'React', 'FastAPI', 'Leaflet', 'Geospatial data'],
+    github: 'https://github.com/JSR2406/ORCA-SeaSafety-SIh2026',
+  },
+  {
     id: 'roadguard',
     title: 'RoadGuard | Road-Hazard Simulation',
     category: 'web-apps',
