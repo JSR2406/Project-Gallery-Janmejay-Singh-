@@ -265,6 +265,58 @@ const SKILLS = [
     ]
   }
 ];
+const CASE_STUDIES = [
+  {
+    "number": "01",
+    "area": "Agent orchestration",
+    "title": "Your AI Business Saathi",
+    "intro": "A guided research workflow for small-business owners who need practical next steps from a plain-language brief.",
+    "steps": [
+      "Plan",
+      "Retrieve",
+      "Draft",
+      "Review"
+    ],
+    "built": "LangGraph coordinates the stages and routes drafts back for revision. FastAPI streams progress over WebSockets.",
+    "evidence": "The public source shows the research graph and revision loop. Model-assisted outputs depend on provider configuration.",
+    "tag": "PUBLIC SOURCE",
+    "query": "Your AI Business Saathi",
+    "code": "https://github.com/JSR2406/Market-Research-Agent-"
+  },
+  {
+    "number": "02",
+    "area": "Model evaluation",
+    "title": "VerifiLM",
+    "intro": "A controlled comparison of a fine-tuned language model and a simple baseline on a claim-verification-style task.",
+    "steps": [
+      "Baseline",
+      "Fine-tune",
+      "Evaluate",
+      "Log errors"
+    ],
+    "built": "Fine-tuned DistilBERT with LoRA and compared both approaches on the same 300 labelled SNLI development pairs.",
+    "evidence": "68.0% accuracy and 0.677 macro-F1, versus 58.3% and 0.582 for a claim-only TF-IDF baseline. This is development benchmarking, not production accuracy.",
+    "tag": "LOCAL BENCHMARK",
+    "query": "VerifiLM"
+  },
+  {
+    "number": "03",
+    "area": "Product & workflow design",
+    "title": "GTM Engine",
+    "intro": "A way to review CRM imports and outreach drafts without risking duplicate contacts or live sends.",
+    "steps": [
+      "Import",
+      "Deduplicate",
+      "Review",
+      "Audit"
+    ],
+    "built": "The dry run handles HubSpot CSV intake, duplicate detection, opt-outs, and human approval before any outreach.",
+    "evidence": "16 automated tests passed alongside Docker checks. The walkthrough uses fictional contacts and keeps sending disabled.",
+    "tag": "TESTED DRY RUN",
+    "query": "GTM Engine"
+  }
+];
+
 const HIGHLIGHT_TOOLS = ['Python', 'LangGraph', 'Next.js', 'FastAPI', 'PyTorch', 'Power BI', 'Docker'];
 
 function GitHubIcon() {
@@ -336,7 +388,7 @@ type FilterType = 'all' | 'ai-ml' | 'web-apps' | 'creative-3d' | 'hackathons' | 
 export default function App() {
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeSection, setActiveSection] = useState('projects');
+  const [activeSection, setActiveSection] = useState('work');
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -356,7 +408,10 @@ export default function App() {
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setPreviewProject(null);
+      if (e.key === 'Escape') {
+        setPreviewProject(null);
+        setMobileNavOpen(false);
+      }
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
@@ -372,6 +427,13 @@ export default function App() {
     document.getElementById(id)?.scrollIntoView({ behavior });
     setActiveSection(id);
     setMobileNavOpen(false);
+  };
+
+  const showProject = (query: string) => {
+    setSearchQuery(query);
+    setActiveFilter('all');
+    scrollTo('projects');
+    document.getElementById('project-search')?.focus({ preventScroll: true });
   };
 
   const scrollToTop = () => {
@@ -414,6 +476,7 @@ export default function App() {
 
   return (
     <div>
+      <a href="#main-content" className="skip-link">Skip to content</a>
       {/* SCROLL PROGRESS */}
       <div className="scroll-progress" style={{ width: `${scrollProgress}%` }} />
 
@@ -421,7 +484,7 @@ export default function App() {
       <nav className="nav">
         <a className="nav-logo" href="#home" aria-label="JSR portfolio home">JSR<span>.</span>dev</a>
         <div className="nav-links">
-          {[['projects', 'Projects'], ['skills', 'Skills'], ['services', 'Services'], ['contact', 'Contact']].map(([id, label]) => (
+          {[['work', 'Case studies'], ['projects', 'Projects'], ['skills', 'Skills'], ['services', 'Services'], ['contact', 'Contact']].map(([id, label]) => (
             <button key={id} className={`nav-link ${activeSection === id ? 'active' : ''}`} onClick={() => scrollTo(id)}>{label}</button>
           ))}
         </div>
@@ -438,7 +501,7 @@ export default function App() {
       {/* MOBILE NAV */}
       {mobileNavOpen && (
         <div className="mobile-nav" id="portfolio-mobile-nav">
-          {[['projects', '🗂️ Projects'], ['skills', '⚡ Skills'], ['services', '💼 Services'], ['contact', '📬 Contact']].map(([id, label]) => (
+          {[['work', 'Case studies'], ['projects', '🗂️ Projects'], ['skills', '⚡ Skills'], ['services', '💼 Services'], ['contact', '📬 Contact']].map(([id, label]) => (
             <button key={id} className="mobile-nav-link" onClick={() => scrollTo(id)}>{label}</button>
           ))}
           <a href="https://github.com/JSR2406" target="_blank" rel="noopener noreferrer" className="mobile-nav-link">
@@ -456,7 +519,7 @@ export default function App() {
             <p className="hero-tagline">Applied AI, engineering &amp; product.</p>
             <p className="hero-desc">I build research agents, evaluate ML models, and turn business workflows into usable web products. AI &amp; Data Science undergraduate, Pune.</p>
             <div className="hero-cta">
-              <button className="btn-primary" onClick={() => scrollTo('projects')}>Explore projects <span aria-hidden="true">↘</span></button>
+              <button className="btn-primary" onClick={() => scrollTo('work')}>See case studies <span aria-hidden="true">↘</span></button>
               <a href="https://github.com/JSR2406" target="_blank" rel="noopener noreferrer" className="btn-secondary"><GitHubIcon /> GitHub Profile</a>
             </div>
             <ul className="hero-tools" aria-label="Highlighted technologies">
@@ -491,15 +554,46 @@ export default function App() {
             </figcaption>
           </figure>
         </div>
-        <a className="scroll-cue" href="#projects">Scroll to selected work <span aria-hidden="true">↓</span></a>
+        <a className="scroll-cue" href="#work">Scroll to selected work <span aria-hidden="true">↓</span></a>
       </section>
 
       {/* MAIN */}
-      <main className="main">
+      <main className="main" id="main-content" tabIndex={-1}>
+        <section className="section evidence-section" id="work" aria-labelledby="work-title">
+          <header className="section-header">
+            <div className="section-label">01 / Selected work</div>
+            <h2 className="section-title" id="work-title">How I <span>build</span></h2>
+            <p className="section-desc">Three projects, with a look at the problem, the architecture, and what was actually tested.</p>
+          </header>
+          <div className="evidence-grid">
+            {CASE_STUDIES.map(study => (
+              <article className="evidence-card" key={study.number} aria-labelledby={`study-${study.number}`}>
+                <div className="evidence-index"><span>{study.number} / {study.area}</span><span className="evidence-status">{study.tag}</span></div>
+                <h3 id={`study-${study.number}`}>{study.title}</h3>
+                <p className="evidence-intro">{study.intro}</p>
+                <ol className="evidence-flow" aria-label="Implementation stages">
+                  {study.steps.map(step => <li key={step}>{step}</li>)}
+                </ol>
+                <details className="evidence-details">
+                  <summary>Build notes and validation</summary>
+                  <dl>
+                    <dt>Implementation</dt><dd>{study.built}</dd>
+                    <dt>Evidence</dt><dd>{study.evidence}</dd>
+                  </dl>
+                </details>
+                <div className="evidence-actions">
+                  <button onClick={() => showProject(study.query)} className="evidence-action" aria-label={`Find ${study.title} in the catalog`}>Find in catalog <span aria-hidden="true">↘</span></button>
+                  {study.code && <a className="evidence-action" href={study.code} target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         {/* PROJECTS SECTION */}
         <section className="section" id="projects">
           <div className="section-header">
-            <div className="section-label">01 / Portfolio</div>
+            <div className="section-label">02 / Portfolio</div>
             <h2 className="section-title">Project <span>Explorer</span></h2>
             <p className="section-desc">
               Browse the full catalog, narrow it by technology, or switch to public demos. A demo link can still require API configuration for some features.
@@ -547,8 +641,8 @@ export default function App() {
           </div>
 
           {/* Results count */}
-          {searchQuery && (
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: 24 }}>
+          {searchQuery.trim() && (
+            <p aria-live="polite" style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: 24 }}>
               Showing <strong style={{ color: 'var(--text-primary)' }}>{totalVisible}</strong> results for "{searchQuery}"
             </p>
           )}
@@ -651,7 +745,7 @@ export default function App() {
         {/* SKILLS SECTION */}
         <section className="section" id="skills">
           <div className="section-header">
-            <div className="section-label">02 / Expertise</div>
+            <div className="section-label">03 / Expertise</div>
             <h2 className="section-title">Skills &amp; <span>Stack</span></h2>
             <p className="section-desc">Tools I use across AI systems, web apps, analytics, and delivery.</p>
           </div>
@@ -672,7 +766,7 @@ export default function App() {
       <section className="services-section" id="services">
         <div className="section" style={{ paddingBottom: 0 }}>
           <div className="section-header">
-            <div className="section-label">03 / Services</div>
+            <div className="section-label">04 / Services</div>
             <h2 className="section-title">Services &amp; <span>Pricing</span></h2>
             <p className="section-desc">Transparent, fixed pricing for every project size. Choose the plan that fits your needs — or mix &amp; match add-ons.</p>
           </div>
