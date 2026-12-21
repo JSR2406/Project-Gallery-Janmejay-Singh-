@@ -1164,3 +1164,105 @@ body::before {
   color: var(--text-muted);
 }
 
+
+/* Portfolio refresh: compact introduction and readable project evidence. */
+.hero { min-height: min(740px, 89svh); }
+.hero-desc, .section-desc, .card-desc { color: #b6b5c9; }
+.hero-tools, .skill-tools { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-tools { justify-content: center; margin: 26px auto 28px; }
+.skill-tools { margin: 12px 0 0; }
+.hero-tools li, .skill-tools li { background: #1e1832; border: 1px solid #3c3157; color: #ded3fb; border-radius: 7px; padding: 5px 9px; font: 500 0.75rem/1.45 'Inter', sans-serif; }
+.card-title { margin: 0; }
+.card-links { flex-wrap: wrap; justify-content: flex-end; }
+.card-link, .filter-tab { min-height: 36px; }
+.card-lang { color: #b6b5c9; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #b79cff; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .hero { min-height: 0; padding-top: 105px; padding-bottom: 64px; }
+  .hero-tools { margin-top: 20px; }
+  .filter-tab { min-height: 44px; }
+  .search-input { min-height: 44px; font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+
+/* Cinematic portfolio chapters; Vite/React only, no video or 3D dependency. */
+:root {
+  --bg-primary: #0a0d15;
+  --bg-secondary: #101522;
+  --bg-card: #111724;
+  --bg-card-hover: #161e2d;
+  --border: #293245;
+  --border-hover: #516178;
+  --text-primary: #f3f4fa;
+  --text-secondary: #b6bfd2;
+  --text-muted: #a0acc2;
+  --accent-violet: #a58aff;
+  --accent-cyan: #7be4d8;
+}
+body::before { background: radial-gradient(ellipse 85% 45% at 73% 2%, #221a3a86, transparent 82%); }
+.nav { background: #0a0d15ed; }
+.nav-logo { -webkit-text-fill-color: initial; background: none; color: #eeeafc; text-decoration: none; }
+.nav-logo span { color: var(--accent-cyan); }
+.btn-primary, .nav-github, .filter-tab.active { background: #b69fff; color: #110b21; box-shadow: none; }
+.btn-primary:hover, .nav-github:hover { box-shadow: 0 5px 26px #b69fff42; }
+.cinematic-hero { min-height: min(820px, 90svh); width: min(100%, 1320px); margin-inline: auto; padding: 118px 38px 90px; text-align: left; }
+.cinematic-grid { width: 100%; display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: clamp(24px, 5vw, 84px); }
+.cinematic-copy { min-width: 0; }
+.cinematic-hero .hero-badge { margin-bottom: 19px; color: #d8ccfa; background: #1b1830; border-color: #403457; }
+.cinematic-hero .hero-name { font-size: clamp(3rem, 6.35vw, 6.15rem); line-height: .98; letter-spacing: -.065em; }
+.cinematic-hero .hero-name span { display: block; color: #c6b3ff; }
+.cinematic-hero .hero-tagline { margin-top: 21px; font-weight: 650; font-size: clamp(1.08rem, 2.2vw, 1.46rem); color: #eff1fb; }
+.cinematic-hero .hero-desc { margin: 13px 0 0; max-width: 48ch; }
+.cinematic-hero .hero-cta { margin-top: 27px; justify-content: flex-start; }
+.cinematic-hero .hero-tools { justify-content: flex-start; margin: 21px 0 0; }
+.signal-scene { margin: 0; min-width: 0; overflow: hidden; background: #0d1420; border: 1px solid #35425c; border-radius: 21px; box-shadow: 0 24px 85px #0005; animation: scene-enter .75s ease-out both; }
+.scene-top, .scene-steps { font-family: 'JetBrains Mono', monospace; display: flex; justify-content: space-between; gap: 8px; padding: 15px 19px; font-size: .74rem; color: #b9c6de; }
+.scene-top { border-bottom: 1px solid #29344b; letter-spacing: .12em; }
+.scene-steps { border-top: 1px solid #29344b; }
+.scene-steps b { color: #8de7da; margin-right: 3px; }
+.scene-graphic { width: 100%; display: block; }
+.scene-signal { stroke-dasharray: 600; animation: trace-scene 1.7s .15s both ease-out; }
+.scene-pulse { transform-origin: 280px 173px; animation: scene-pulse 2.2s .6s both ease-out; }
+.scroll-cue { position: absolute; bottom: 31px; left: 38px; display: flex; gap: 10px; align-items: center; text-decoration: none; color: #bac3d6; font-size: .79rem; letter-spacing: .045em; }
+.scroll-cue:hover { color: var(--accent-cyan); }
+.scroll-cue span { color: var(--accent-cyan); }
+.section { scroll-margin-top: 100px; }
+.section-header { padding-top: 26px; border-top: 1px solid var(--border); }
+.section-label { display: inline-flex; color: #c8b8ff; letter-spacing: .12em; }
+.section-title span { background: none; color: #c6b3ff; -webkit-text-fill-color: initial; }
+.project-card { border-radius: 15px; background: #101623; box-shadow: 0 9px 28px #0002; }
+.project-card:hover { transform: translateY(-2px); }
+.project-card .card-title { font-size: 1.13rem; }
+.card-tech .tech-tag { padding: 4px 7px; }
+.filter-tabs { row-gap: 9px; }
+.skill-card { border-radius: 14px; }
+@keyframes scene-enter { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes trace-scene { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+@keyframes scene-pulse { from { opacity: .75; transform: scale(.85); } to { opacity: .12; transform: scale(2.1); } }
+@keyframes chapter-in { from { transform: translateY(17px); opacity: .56; } to { transform: translateY(0); opacity: 1; } }
+@supports (animation-timeline: view()) {
+  .section-header, .project-card:not(:hover), .skill-card:not(:hover) {
+    animation: chapter-in linear both; animation-timeline: view(); animation-range: entry 0% entry 75%;
+  }
+}
+@media (max-width: 860px) {
+  .cinematic-hero { padding: 100px 24px 65px; min-height: auto; }
+  .cinematic-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .signal-scene { max-width: 580px; }
+  .cinematic-hero .hero-name { font-size: clamp(2.75rem, 10vw, 5.1rem); }
+  .cinematic-hero .hero-cta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .scroll-cue { bottom: 22px; left: 24px; }
+}
+@media (max-width: 450px) {
+  .cinematic-hero { padding-inline: 18px; }
+  .scroll-cue { left: 18px; }
+  .scene-top, .scene-steps { padding: 11px 12px; font-size: .65rem; }
+  .hero-cta .btn-primary, .hero-cta .btn-secondary { min-height: 44px; padding: 10px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signal-scene, .scene-signal, .scene-pulse, .section-header, .project-card, .skill-card { animation: none !important; }
+}
+

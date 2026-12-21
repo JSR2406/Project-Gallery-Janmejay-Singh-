@@ -176,24 +176,96 @@ const ADDONS = [
 ];
 
 const SKILLS = [
-  { name: 'TypeScript / JavaScript', level: 92 },
-  { name: 'Python', level: 90 },
-  { name: 'React / Next.js', level: 90 },
-  { name: 'AI / LLM Integration', level: 88 },
-  { name: 'Node.js / FastAPI', level: 82 },
-  { name: 'Machine Learning', level: 85 },
-  { name: 'Supabase / PostgreSQL', level: 78 },
-  { name: 'Three.js / WebGL', level: 70 },
+  {
+    "name": "Languages",
+    "tools": [
+      "Python",
+      "TypeScript",
+      "JavaScript",
+      "SQL",
+      "C++",
+      "HTML",
+      "CSS"
+    ]
+  },
+  {
+    "name": "AI & Retrieval",
+    "tools": [
+      "LangGraph",
+      "LangChain",
+      "RAG",
+      "Embeddings",
+      "Tool calling",
+      "OpenRouter",
+      "Model evaluation"
+    ]
+  },
+  {
+    "name": "Machine Learning",
+    "tools": [
+      "PyTorch",
+      "Hugging Face Transformers",
+      "LoRA / PEFT",
+      "scikit-learn",
+      "XGBoost",
+      "LightGBM",
+      "NumPy",
+      "Pandas"
+    ]
+  },
+  {
+    "name": "Frontend",
+    "tools": [
+      "React",
+      "Next.js",
+      "Vite",
+      "Tailwind CSS",
+      "Radix UI"
+    ]
+  },
+  {
+    "name": "Backend & Data",
+    "tools": [
+      "FastAPI",
+      "REST APIs",
+      "WebSockets",
+      "PostgreSQL",
+      "Supabase",
+      "Firebase / Firestore"
+    ]
+  },
+  {
+    "name": "Analytics",
+    "tools": [
+      "Power BI",
+      "Tableau",
+      "Excel",
+      "Jupyter",
+      "Matplotlib",
+      "Streamlit"
+    ]
+  },
+  {
+    "name": "Automation & Delivery",
+    "tools": [
+      "n8n",
+      "Git",
+      "Docker",
+      "GitHub Actions",
+      "pytest",
+      "Vitest",
+      "Vercel"
+    ]
+  },
+  {
+    "name": "Creative Web",
+    "tools": [
+      "Three.js",
+      "WebGL"
+    ]
+  }
 ];
-
-const TECH_TICKER = [
-  'TypeScript', 'React', 'Next.js', 'Python', 'FastAPI', 'LangChain',
-  'OpenAI', 'Supabase', 'PostgreSQL', 'Three.js', 'Node.js', 'TailwindCSS',
-  'LightGBM', 'XGBoost', 'Streamlit', 'WebRTC', 'Prisma', 'Redis',
-  'TypeScript', 'React', 'Next.js', 'Python', 'FastAPI', 'LangChain',
-  'OpenAI', 'Supabase', 'PostgreSQL', 'Three.js', 'Node.js', 'TailwindCSS',
-  'LightGBM', 'XGBoost', 'Streamlit', 'WebRTC', 'Prisma', 'Redis',
-];
+const HIGHLIGHT_TOOLS = ['Python', 'LangGraph', 'Next.js', 'FastAPI', 'PyTorch', 'Power BI', 'Docker'];
 
 function GitHubIcon() {
   return (
@@ -262,7 +334,7 @@ function XIcon() {
 type FilterType = 'all' | 'ai-ml' | 'web-apps' | 'creative-3d' | 'hackathons' | 'featured';
 
 export default function App() {
-  const [activeFilter, setActiveFilter] = useState<FilterType>('all');
+  const [activeFilter, setActiveFilter] = useState<FilterType>('featured');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeSection, setActiveSection] = useState('projects');
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -296,13 +368,15 @@ export default function App() {
   };
 
   const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    document.getElementById(id)?.scrollIntoView({ behavior });
     setActiveSection(id);
     setMobileNavOpen(false);
   };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    window.scrollTo({ top: 0, behavior });
   };
 
   const filteredCategories = useMemo(() => {
@@ -350,7 +424,7 @@ export default function App() {
 
       {/* NAV */}
       <nav className="nav">
-        <div className="nav-logo">JSR<span style={{ color: '#06b6d4' }}>.</span>dev</div>
+        <a className="nav-logo" href="#home" aria-label="JSR portfolio home">JSR<span>.</span>dev</a>
         <div className="nav-links">
           {[['projects', 'Projects'], ['skills', 'Skills'], ['services', 'Services'], ['contact', 'Contact']].map(([id, label]) => (
             <button key={id} className={`nav-link ${activeSection === id ? 'active' : ''}`} onClick={() => scrollTo(id)}>{label}</button>
@@ -360,7 +434,7 @@ export default function App() {
           <a href="https://github.com/JSR2406" target="_blank" rel="noopener noreferrer" className="nav-github">
             <GitHubIcon /> GitHub
           </a>
-          <button className="mobile-menu-btn" onClick={() => setMobileNavOpen(!mobileNavOpen)} aria-label="Menu">
+          <button className="mobile-menu-btn" onClick={() => setMobileNavOpen(!mobileNavOpen)} aria-label="Menu" aria-expanded={mobileNavOpen} aria-controls="portfolio-mobile-nav">
             {mobileNavOpen ? <XIcon /> : <MenuIcon />}
           </button>
         </div>
@@ -368,7 +442,7 @@ export default function App() {
 
       {/* MOBILE NAV */}
       {mobileNavOpen && (
-        <div className="mobile-nav">
+        <div className="mobile-nav" id="portfolio-mobile-nav">
           {[['projects', '🗂️ Projects'], ['skills', '⚡ Skills'], ['services', '💼 Services'], ['contact', '📬 Contact']].map(([id, label]) => (
             <button key={id} className="mobile-nav-link" onClick={() => scrollTo(id)}>{label}</button>
           ))}
@@ -379,73 +453,61 @@ export default function App() {
       )}
 
       {/* HERO */}
-      <section className="hero" id="home">
-        <div style={{ maxWidth: 720 }}>
-          <div className="hero-badge">
-            <span className="hero-badge-dot" />
-            Available for opportunities
+      <section className="hero cinematic-hero" id="home" aria-labelledby="portfolio-name">
+        <div className="cinematic-grid">
+          <div className="cinematic-copy">
+            <div className="hero-badge"><span className="hero-badge-dot" /> Selected work · 2026</div>
+            <h1 className="hero-name" id="portfolio-name">Janmejay Singh <span>Rathore</span></h1>
+            <p className="hero-tagline">Applied AI, engineering &amp; product.</p>
+            <p className="hero-desc">I build research agents, evaluate ML models, and turn business workflows into usable web products. AI &amp; Data Science undergraduate, Pune.</p>
+            <div className="hero-cta">
+              <button className="btn-primary" onClick={() => scrollTo('projects')}>Explore projects <span aria-hidden="true">↘</span></button>
+              <a href="https://github.com/JSR2406" target="_blank" rel="noopener noreferrer" className="btn-secondary"><GitHubIcon /> GitHub Profile</a>
+            </div>
+            <ul className="hero-tools" aria-label="Highlighted technologies">
+              {HIGHLIGHT_TOOLS.map(tool => <li key={tool}>{tool}</li>)}
+            </ul>
           </div>
-          <h1 className="hero-name">
-            <span className="hero-name-gradient">Janmejay Singh</span>
-            <br />
-            <span style={{ color: 'rgba(240,240,255,0.7)', fontSize: '0.6em', fontWeight: 400, letterSpacing: '-1px' }}>Rathore</span>
-          </h1>
-          <p className="hero-tagline">
-            <span>Full-Stack Developer</span> &amp; <span>AI Engineer</span>
-          </p>
-          <p className="hero-desc">
-            Building intelligent, production-ready applications — from AI agent frameworks and ML pipelines
-            to 3D interactive web experiences and enterprise SaaS platforms.
-          </p>
-          <div className="hero-stats">
-            <div className="stat-item">
-              <div className="stat-num">{allProjects.length}+</div>
-              <div className="stat-label">Projects</div>
-            </div>
-            <div className="stat-item">
-              <div className="stat-num">4</div>
-              <div className="stat-label">Domains</div>
-            </div>
-            <div className="stat-item">
-              <div className="stat-num">10+</div>
-              <div className="stat-label">Tech Stacks</div>
-            </div>
-            <div className="stat-item">
-              <div className="stat-num">3⭐</div>
-              <div className="stat-label">GitHub Stars</div>
-            </div>
-          </div>
-          <div className="hero-cta">
-            <button className="btn-primary" onClick={() => scrollTo('projects')}>
-              View Projects →
-            </button>
-            <a href="https://github.com/JSR2406" target="_blank" rel="noopener noreferrer" className="btn-secondary">
-              <GitHubIcon /> GitHub Profile
-            </a>
-          </div>
+          <figure className="signal-scene">
+            <div className="scene-top"><span>JSR / SYSTEMS</span><span>01 — 03</span></div>
+            <svg viewBox="0 0 560 346" className="scene-graphic" aria-hidden="true">
+              <defs>
+                <pattern id="scene-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#263245" strokeWidth="1"/></pattern>
+                <linearGradient id="scene-line" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#ad8cff"/><stop offset="1" stopColor="#6bebda"/></linearGradient>
+                <radialGradient id="scene-glow"><stop stopColor="#ab7bff" stopOpacity=".28"/><stop offset="1" stopColor="#ab7bff" stopOpacity="0"/></radialGradient>
+              </defs>
+              <path d="M0 0H560V346H0z" fill="url(#scene-grid)" opacity=".55"/>
+              <circle cx="280" cy="173" r="152" fill="url(#scene-glow)"/>
+              <g fill="none" stroke="#41506c">
+                <circle cx="280" cy="173" r="119"/><circle cx="280" cy="173" r="90" strokeDasharray="3 7"/><circle cx="280" cy="173" r="60"/>
+                <path d="M24 173H536M280 24V322" strokeDasharray="2 9"/>
+              </g>
+              <path className="scene-signal" d="M39 232H112L164 173H393L449 111H521" fill="none" stroke="url(#scene-line)" strokeWidth="2.5"/>
+              <g fill="#0b1019" stroke="url(#scene-line)" strokeWidth="2">
+                <circle cx="112" cy="232" r="9"/><circle cx="449" cy="111" r="9"/>
+                <path d="M280 137L316 173L280 209L244 173Z"/>
+              </g>
+              <path d="M280 151L302 173L280 195L258 173Z" fill="#b6a0ff" opacity=".85"/>
+              <circle className="scene-pulse" cx="280" cy="173" r="43" fill="none" stroke="#b6a0ff" strokeWidth="1.5"/>
+              <circle cx="39" cy="232" r="4" fill="#b69cff"/><circle cx="521" cy="111" r="4" fill="#6bebda"/>
+            </svg>
+            <figcaption className="scene-steps">
+              <span><b>01</b> Research</span><span><b>02</b> Build</span><span><b>03</b> Evaluate</span>
+            </figcaption>
+          </figure>
         </div>
+        <a className="scroll-cue" href="#projects">Scroll to selected work <span aria-hidden="true">↓</span></a>
       </section>
-
-      {/* TICKER */}
-      <div className="ticker-wrap">
-        <div className="ticker-track">
-          {TECH_TICKER.map((t, i) => (
-            <span key={i} className="ticker-item">
-              <span style={{ color: '#8b5cf6', fontSize: '0.65rem' }}>◆</span> {t}
-            </span>
-          ))}
-        </div>
-      </div>
 
       {/* MAIN */}
       <main className="main">
         {/* PROJECTS SECTION */}
         <section className="section" id="projects">
           <div className="section-header">
-            <div className="section-label">Portfolio</div>
-            <h2 className="section-title">All <span>Projects</span></h2>
+            <div className="section-label">01 / Portfolio</div>
+            <h2 className="section-title">Project <span>Explorer</span></h2>
             <p className="section-desc">
-              {allProjects.length} projects across AI/ML, Web Development, Creative 3D, and Hackathons.
+              Start with featured work, or explore the full catalog by category and technology.
             </p>
           </div>
 
@@ -455,9 +517,13 @@ export default function App() {
             <input
               id="project-search"
               className="search-input"
-              placeholder="Search projects, tech stacks..."
+              aria-label="Search portfolio projects"
+              placeholder="Search all projects, e.g. LangGraph or Power BI"
               value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
+              onChange={e => {
+                setSearchQuery(e.target.value);
+                if (activeFilter === 'featured') setActiveFilter('all');
+              }}
             />
           </div>
 
@@ -474,6 +540,7 @@ export default function App() {
               <button
                 key={id}
                 id={`filter-${id}`}
+                aria-pressed={activeFilter === id}
                 className={`filter-tab ${activeFilter === id ? 'active' : ''}`}
                 onClick={() => setActiveFilter(id)}
               >
@@ -509,7 +576,7 @@ export default function App() {
                   return (
                     <div
                       key={project.id}
-                      className={`project-card ${project.featured ? 'featured' : ''}`}
+                      className="project-card"
                       onMouseMove={handleCardMouseMove}
                     >
                       <div className="card-top">
@@ -518,10 +585,9 @@ export default function App() {
                         </div>
                         <div className="card-links">
                           {project.live && (
-                            <span className="live-badge">
-                              <VercelIcon /> Live
-                            </span>
+                            <span className="live-badge"><VercelIcon /> Demo</span>
                           )}
+                          {project.github && (
                           <a
                             href={project.github}
                             target="_blank"
@@ -532,10 +598,11 @@ export default function App() {
                           >
                             <GitHubIcon /> <span className="card-link-label">Code</span>
                           </a>
+                          )}
                           {project.live && (
                             <button
                               className="card-link card-link-live"
-                              title="Preview Live Demo"
+                              title="Open demo preview"
                               aria-label={`Preview ${project.title}`}
                               onClick={() => openPreview(project.title, project.live!)}
                             >
@@ -546,13 +613,13 @@ export default function App() {
                       </div>
 
                       <div>
-                        <div className="card-title">{project.title}</div>
+                        <h3 className="card-title">{project.title}</h3>
                       </div>
 
                       <div className="card-desc">{project.description}</div>
 
                       <div className="card-tech">
-                        {project.tech.slice(0, 5).map(t => (
+                        {project.tech.map(t => (
                           <span
                             key={t}
                             className={`tech-tag ${t === 'TypeScript' ? 'ts' : t === 'Python' ? 'py' : t === 'JavaScript' ? 'js' : ''}`}
@@ -565,7 +632,7 @@ export default function App() {
                       <div className="card-footer">
                         <div className="card-lang">
                           <div className="lang-dot" style={{ background: langColor }} />
-                          {primaryLang || 'Mixed'}
+                          {project.status ?? (primaryLang || 'Project')}
                         </div>
                         {project.stars ? (
                           <div className="card-stars">
@@ -591,41 +658,19 @@ export default function App() {
         {/* SKILLS SECTION */}
         <section className="section" id="skills">
           <div className="section-header">
-            <div className="section-label">Expertise</div>
+            <div className="section-label">02 / Expertise</div>
             <h2 className="section-title">Skills &amp; <span>Stack</span></h2>
-            <p className="section-desc">Technologies I use to bring ideas to life.</p>
+            <p className="section-desc">Tools I use across AI systems, web apps, analytics, and delivery.</p>
           </div>
           <div className="skills-grid">
             {SKILLS.map(skill => (
-              <div key={skill.name} className="skill-card">
-                <div className="skill-name">{skill.name}</div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 8 }}>
-                  <div className="skill-bar" style={{ flex: 1 }}>
-                    <div className="skill-fill" style={{ width: `${skill.level}%` }} />
-                  </div>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontFamily: 'JetBrains Mono, monospace', minWidth: 32 }}>{skill.level}%</span>
-                </div>
-              </div>
+              <article key={skill.name} className="skill-card">
+                <h3 className="skill-name">{skill.name}</h3>
+                <ul className="skill-tools">
+                  {skill.tools.map(tool => <li key={tool}>{tool}</li>)}
+                </ul>
+              </article>
             ))}
-          </div>
-
-          {/* Tech Badges */}
-          <div style={{ marginTop: 48, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            {['React', 'Next.js', 'TypeScript', 'Python', 'FastAPI', 'LangChain', 'OpenAI API', 'Supabase',
-              'PostgreSQL', 'Node.js', 'Three.js', 'Streamlit', 'LightGBM', 'XGBoost', 'CatBoost',
-              'Prisma', 'WebRTC', 'Redis', 'Docker', 'Git'].map(tech => (
-                <span key={tech} style={{
-                  padding: '6px 14px',
-                  borderRadius: 8,
-                  fontSize: '0.8rem',
-                  fontWeight: 500,
-                  fontFamily: 'JetBrains Mono, monospace',
-                  background: 'var(--bg-card)',
-                  border: '1px solid var(--border)',
-                  color: 'var(--text-secondary)',
-                  transition: 'all 0.2s',
-                }}>{tech}</span>
-              ))}
           </div>
         </section>
       </main>
@@ -634,7 +679,7 @@ export default function App() {
       <section className="services-section" id="services">
         <div className="section" style={{ paddingBottom: 0 }}>
           <div className="section-header">
-            <div className="section-label">Hire Me</div>
+            <div className="section-label">03 / Services</div>
             <h2 className="section-title">Services &amp; <span>Pricing</span></h2>
             <p className="section-desc">Transparent, fixed pricing for every project size. Choose the plan that fits your needs — or mix &amp; match add-ons.</p>
           </div>
