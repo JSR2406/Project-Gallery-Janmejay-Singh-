@@ -366,6 +366,7 @@ const catalogCategories: Category[] = [
 ];
 
 const currentProjects: (Project & { category: string })[] = [
+  { id: "is-sarthi", title: "IS Sarthi | Standards Retrieval", category: "ai-ml", status: "Public source · prototype", description: "Ranks candidate Indian Standards from plain-language specifications using semantic retrieval, citation expansion and a documented evaluation protocol. Official BIS confirmation is required.", tech: ["Python", "FastAPI", "Semantic retrieval", "Celery", "PostgreSQL"], github: "https://github.com/JSR2406/is-sarthi", featured: true },
   {
     id: 'studydistill',
     title: 'StudyDistill | Source-Grounded Research',
@@ -580,7 +581,7 @@ export const categories = catalogCategories.map(category => ({
   ],
 }));
 export const allProjects = categories.flatMap(category => category.projects);
-const featuredOrder = ["market-research-agent","meetflow","skills-bridge","gtm-engine","verifilm","ventureos","zyloscore","spidoai"];
+const featuredOrder = ["market-research-agent","is-sarthi","verifilm","gtm-engine","studydistill","orca-seasafety","roadguard","meetflow","skills-bridge","ventureos","zyloscore","spidoai"];
 export const featuredProjects = featuredOrder.map(id => allProjects.find(project => project.id === id)!);
 
 export const publicDemoCount = allProjects.filter(project => project.live && !project.demoRequiresSignIn).length;

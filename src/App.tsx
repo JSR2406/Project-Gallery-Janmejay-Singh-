@@ -1,5 +1,6 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import { categories, featuredProjects, allProjects, publicDemoCount } from './data/projects';
+import EngineeringScene from './EngineeringScene';
 
 const LANG_COLORS: Record<string, string> = {
   TypeScript: '#4d9de0',
@@ -57,7 +58,7 @@ const PRICING_TIERS = [
       'Admin dashboard & role-based access',
       'Payment gateway (Razorpay/Stripe)',
       'Dark mode & glassmorphism UI',
-      'Lighthouse 90+ performance score',
+      'Performance optimization and measurement',
     ],
   },
   {
@@ -149,7 +150,7 @@ const FEATURE_MATRIX = [
     icon: '📈',
     features: [
       { name: 'SEO Meta Tags & Sitemap', starter: true, pro: true, enterprise: true },
-      { name: 'Lighthouse Score 90+', starter: false, pro: true, enterprise: true },
+      { name: 'Lighthouse performance review', starter: false, pro: true, enterprise: true },
       { name: 'PWA / Offline Support', starter: false, pro: false, enterprise: true },
       { name: 'CI/CD Pipeline (GitHub Actions)', starter: false, pro: false, enterprise: true },
       { name: 'Technical Documentation', starter: false, pro: true, enterprise: true },
@@ -295,7 +296,7 @@ const CASE_STUDIES = [
       "Log errors"
     ],
     "built": "Fine-tuned DistilBERT with LoRA and compared both approaches on the same 300 labelled SNLI development pairs.",
-    "evidence": "68.0% accuracy and 0.677 macro-F1, versus 58.3% and 0.582 for a claim-only TF-IDF baseline. This is development benchmarking, not production accuracy.",
+    "evidence": "68.0% accuracy / 0.677 macro-F1 vs. 58.3% / 0.582 claim-only TF-IDF on 300 held-out pairs reused in development. Negation errors remain; no production accuracy claim.",
     "tag": "LOCAL BENCHMARK",
     "query": "VerifiLM"
   },
@@ -311,9 +312,17 @@ const CASE_STUDIES = [
       "Audit"
     ],
     "built": "The dry run handles HubSpot CSV intake, duplicate detection, opt-outs, and human approval before any outreach.",
-    "evidence": "16 automated tests passed alongside Docker checks. The walkthrough uses fictional contacts and keeps sending disabled.",
+    "evidence": "A prior dry run passed 16 automated tests and Docker checks. The current private V3 prototype uses fictional contacts; sending and publishing remain disabled.",
     "tag": "TESTED DRY RUN",
     "query": "GTM Engine"
+  },
+  {
+    "number": "04", "area": "Evidence-grounded retrieval", "title": "IS Sarthi",
+    "intro": "Help procurement teams discover relevant Indian Standards from plain-language specifications.",
+    "steps": ["Ingest", "Embed", "Rank", "Review"],
+    "built": "FastAPI retrieval with semantic ranking, citation expansion and a seed corpus; ingestion workers are separate.",
+    "evidence": "Public evaluation protocol and corpus audit document retrieval quality and coverage limits. Official BIS verification remains necessary.",
+    "tag": "PUBLIC SOURCE", "query": "IS Sarthi", "code": "https://github.com/JSR2406/is-sarthi"
   }
 ];
 
@@ -448,7 +457,7 @@ function XIcon() {
 type FilterType = 'all' | 'ai-ml' | 'web-apps' | 'creative-3d' | 'hackathons' | 'featured' | 'demos';
 
 export default function App() {
-  const [activeFilter, setActiveFilter] = useState<FilterType>('all');
+  const [activeFilter, setActiveFilter] = useState<FilterType>('featured');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeSection, setActiveSection] = useState('work');
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -576,45 +585,20 @@ export default function App() {
       <section className="hero cinematic-hero" id="home" aria-labelledby="portfolio-name">
         <div className="cinematic-grid">
           <div className="cinematic-copy">
-            <div className="hero-badge"><span className="hero-badge-dot" /> Selected work · 2026</div>
+            <div className="hero-badge"><span className="hero-badge-dot" /> AI engineering · Product development</div>
             <h1 className="hero-name" id="portfolio-name">Janmejay Singh <span>Rathore</span></h1>
-            <p className="hero-tagline">Applied AI, engineering &amp; product.</p>
-            <p className="hero-desc">I build research agents, evaluate ML models, and turn business workflows into usable web products. AI &amp; Data Science undergraduate, Pune.</p>
+            <p className="hero-tagline">I build AI systems that <em>solve real problems.</em></p>
+            <p className="hero-desc">Agentic AI, retrieval systems, ML evaluation and end-to-end product engineering. B.Tech AI &amp; Data Science · Pune, India.</p>
             <div className="hero-cta">
-              <button className="btn-primary" onClick={() => scrollTo('work')}>See case studies <span aria-hidden="true">↘</span></button>
+              <button className="btn-primary" onClick={() => scrollTo('work')}>Explore case studies <span aria-hidden="true">↘</span></button>
               <a href="https://github.com/JSR2406" target="_blank" rel="noopener noreferrer" className="btn-secondary"><GitHubIcon /> GitHub Profile</a>
             </div>
+            <div className="hero-proof"><div><strong>SpidoAI</strong><small>EV field intelligence</small></div><div><strong>10-member team</strong><small>Techfest technical lead</small></div></div>
             <ul className="hero-tools" aria-label="Highlighted technologies">
               {HIGHLIGHT_TOOLS.map(tool => <li key={tool}>{tool}</li>)}
             </ul>
           </div>
-          <figure className="signal-scene">
-            <div className="scene-top"><span>JSR / SYSTEMS</span><span>01 — 03</span></div>
-            <svg viewBox="0 0 560 346" className="scene-graphic" aria-hidden="true">
-              <defs>
-                <pattern id="scene-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#263245" strokeWidth="1"/></pattern>
-                <linearGradient id="scene-line" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#ad8cff"/><stop offset="1" stopColor="#6bebda"/></linearGradient>
-                <radialGradient id="scene-glow"><stop stopColor="#ab7bff" stopOpacity=".28"/><stop offset="1" stopColor="#ab7bff" stopOpacity="0"/></radialGradient>
-              </defs>
-              <path d="M0 0H560V346H0z" fill="url(#scene-grid)" opacity=".55"/>
-              <circle cx="280" cy="173" r="152" fill="url(#scene-glow)"/>
-              <g fill="none" stroke="#41506c">
-                <circle cx="280" cy="173" r="119"/><circle cx="280" cy="173" r="90" strokeDasharray="3 7"/><circle cx="280" cy="173" r="60"/>
-                <path d="M24 173H536M280 24V322" strokeDasharray="2 9"/>
-              </g>
-              <path className="scene-signal" d="M39 232H112L164 173H393L449 111H521" fill="none" stroke="url(#scene-line)" strokeWidth="2.5"/>
-              <g fill="#0b1019" stroke="url(#scene-line)" strokeWidth="2">
-                <circle cx="112" cy="232" r="9"/><circle cx="449" cy="111" r="9"/>
-                <path d="M280 137L316 173L280 209L244 173Z"/>
-              </g>
-              <path d="M280 151L302 173L280 195L258 173Z" fill="#b6a0ff" opacity=".85"/>
-              <circle className="scene-pulse" cx="280" cy="173" r="43" fill="none" stroke="#b6a0ff" strokeWidth="1.5"/>
-              <circle cx="39" cy="232" r="4" fill="#b69cff"/><circle cx="521" cy="111" r="4" fill="#6bebda"/>
-            </svg>
-            <figcaption className="scene-steps">
-              <span><b>01</b> Research</span><span><b>02</b> Build</span><span><b>03</b> Evaluate</span>
-            </figcaption>
-          </figure>
+          <EngineeringScene onExplore={showProject} />
         </div>
         <a className="scroll-cue" href="#work">Scroll to selected work <span aria-hidden="true">↓</span></a>
       </section>
@@ -623,9 +607,9 @@ export default function App() {
       <main className="main" id="main-content" tabIndex={-1}>
         <section className="section evidence-section" id="work" aria-labelledby="work-title">
           <header className="section-header">
-            <div className="section-label">01 / Selected work</div>
-            <h2 className="section-title" id="work-title">How I <span>build</span></h2>
-            <p className="section-desc">Three projects, with a look at the problem, the architecture, and what was actually tested.</p>
+            
+            <h2 className="section-title" id="work-title">Selected <span>engineering</span></h2>
+            <p className="section-desc">Real implementation decisions, architecture and measured results. Explore the evidence behind each system.</p>
           </header>
           <div className="evidence-grid">
             {CASE_STUDIES.map(study => (
@@ -636,7 +620,7 @@ export default function App() {
                 <ol className="evidence-flow" aria-label="Implementation stages">
                   {study.steps.map(step => <li key={step}>{step}</li>)}
                 </ol>
-                <details className="evidence-details">
+                <details className="evidence-details" open>
                   <summary>Build notes and validation</summary>
                   <dl>
                     <dt>Implementation</dt><dd>{study.built}</dd>
@@ -655,10 +639,10 @@ export default function App() {
         {/* PROJECTS SECTION */}
         <section className="section" id="projects">
           <div className="section-header">
-            <div className="section-label">02 / Portfolio</div>
+            
             <h2 className="section-title">Project <span>Explorer</span></h2>
             <p className="section-desc">
-              Browse the full catalog, narrow it by technology, or switch to public demos. A demo link can still require API configuration for some features.
+              Start with selected work, then search the full catalog by project or technology. Public demos may require API configuration.
             </p>
           </div>
 
@@ -681,8 +665,8 @@ export default function App() {
           {/* Filter Tabs */}
           <div className="filter-tabs">
             {([
-              ['all', '🗂️ All', allProjects.length],
-              ['featured', '⭐ Featured', featuredProjects.length],
+              ['featured', 'Featured', featuredProjects.length],
+              ['all', 'All projects', allProjects.length],
               ['demos', 'Public demos', publicDemoCount],
               ['ai-ml', '🤖 AI & ML', categories.find(c => c.id === 'ai-ml')!.projects.length],
               ['web-apps', '🌐 Web Apps', categories.find(c => c.id === 'web-apps')!.projects.length],
@@ -806,9 +790,9 @@ export default function App() {
 
         <section className="section experience-section" id="experience" aria-labelledby="experience-title">
           <header className="section-header">
-            <div className="section-label">03 / Experience</div>
-            <h2 className="section-title" id="experience-title">Roles &amp; <span>Experience</span></h2>
-            <p className="section-desc">Startup product work, an analytics internship, and student technical leadership.</p>
+            
+            <h2 className="section-title" id="experience-title">Experience &amp; <span>impact</span></h2>
+            <p className="section-desc">From startup engineering and EV market intelligence to technical leadership.</p>
           </header>
           <ol className="experience-list">
             {EXPERIENCE.map(entry => (
@@ -829,7 +813,7 @@ export default function App() {
         {/* SKILLS SECTION */}
         <section className="section" id="skills">
           <div className="section-header">
-            <div className="section-label">04 / Expertise</div>
+            
             <h2 className="section-title">Skills &amp; <span>Stack</span></h2>
             <p className="section-desc">Tools I use across AI systems, web apps, analytics, and delivery.</p>
           </div>
@@ -850,9 +834,9 @@ export default function App() {
       <section className="services-section" id="services">
         <div className="section" style={{ paddingBottom: 0 }}>
           <div className="section-header">
-            <div className="section-label">05 / Services</div>
+            
             <h2 className="section-title">Services &amp; <span>Pricing</span></h2>
-            <p className="section-desc">Transparent, fixed pricing for every project size. Choose the plan that fits your needs — or mix &amp; match add-ons.</p>
+            <p className="section-desc">Indicative project packages. Final scope, timeline and pricing can be agreed after a discovery conversation.</p>
           </div>
 
           {/* PRICING TIERS */}
@@ -984,11 +968,10 @@ export default function App() {
         <div style={{ position: 'relative' }}>
           <div className="section-label" style={{ justifyContent: 'center' }}>Get In Touch</div>
           <h2 className="section-title" style={{ textAlign: 'center' }}>
-            Let's Build Something <span>Amazing</span>
+            Let's build <span>something useful.</span>
           </h2>
           <p style={{ marginTop: 16, color: 'var(--text-secondary)', maxWidth: 480, margin: '16px auto 0', lineHeight: 1.7 }}>
-            Open to full-time roles, freelance projects, and exciting collaborations.
-            Feel free to reach out!
+            Open to AI/ML engineering internships, research collaborations, product engineering and selected freelance projects.
           </p>
           <div className="contact-links">
             <a href="https://github.com/JSR2406" target="_blank" rel="noopener noreferrer" className="contact-link">

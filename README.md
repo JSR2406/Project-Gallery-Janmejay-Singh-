@@ -1,30 +1,32 @@
-# JSR · Project & Certification Gallery
+# Janmejay Singh Rathore · Interactive engineering portfolio
 
-A responsive portfolio catalog with project categories, featured work and a service-information interface. The project data and UI run in the browser.
+[**Explore the live portfolio**](https://jsr-portfolio.vercel.app/) · [GitHub profile](https://github.com/JSR2406)
 
-`TypeScript` · `React` · `Vite`
+An interactive, recruiter-oriented portfolio combining a real-time 3D projection of engineering domains with project case studies, implementation evidence, career experience and a searchable project catalog.
 
-## Engineering map
+## Built with
 
-| Path | Responsibility |
-| --- | --- |
-| [`src/App.tsx`](src/App.tsx) | Project gallery, filtering and UI state |
-| [`src/data/`](src/data) | Project catalog data |
-| [`package.json`](package.json) | Build and development commands |
+React · TypeScript · Vite · Canvas 2D with perspective projection · CSS
 
-## Local development
+- The interactive engineering lab projects a 3D scene onto a canvas in real time. Drag or use arrow keys to orbit; select a domain to explore a relevant project.
+- Case studies identify the problem, implementation and demonstrated evidence, without claiming production readiness.
+- Featured projects open by default; the full catalog, search, demo previews, experience, skills, services and contact remain accessible.
+- Mobile layout and reduced-motion controls; no third-party 3D scene, API token or external asset needed for the interactive lab.
 
-Install Node.js and npm, then from the repository root:
+## Run and validate
 
-```bash
+```sh
 npm ci
+npm run lint
+npm run build
 npm run dev
 ```
 
-Open the local address printed by the development server. Verify the production bundle with `npm run build`.
+| Path | Responsibility |
+| --- | --- |
+| [src/EngineeringScene.tsx](src/EngineeringScene.tsx) | Interactive 3D geometry, perspective projection and controls |
+| [src/App.tsx](src/App.tsx) | Portfolio and case-study navigation |
+| [src/data/projects.ts](src/data/projects.ts) | Project catalog |
+| [src/index.css](src/index.css) | Responsive design and visual system |
 
-[Hosted gallery](https://jsr-s-achievement-gallery.vercel.app). Portfolio entries describe project work; service-tier text is illustrative, not an independent performance certification.
-
-## Contributing
-
-Review the implementation before proposing changes. Keep changes scoped to the UI, state management, or build configuration, include a reproducible example or validation step, and submit a pull request against the default branch. Never commit credentials or real user data.
+Private prototypes are explicitly labeled; source links are included only where public. Demo functionality may require provider configuration.
