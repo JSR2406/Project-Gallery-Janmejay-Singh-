@@ -1,6 +1,6 @@
 # Janmejay Singh Rathore · Interactive engineering portfolio
 
-[**Explore the live portfolio**](https://jsr-portfolio.vercel.app/) · [GitHub profile](https://github.com/JSR2406)
+[**Explore the live portfolio**](https://jsr-s-achievement-gallery.vercel.app/) · [GitHub profile](https://github.com/JSR2406)
 
 An interactive, recruiter-oriented portfolio combining a real-time 3D projection of engineering domains with project case studies, implementation evidence, career experience and a searchable project catalog.
 
