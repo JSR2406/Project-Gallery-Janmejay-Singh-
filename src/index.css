@@ -1327,3 +1327,5 @@ body::before{background:radial-gradient(ellipse at 80% 4%,#163d3d66,transparent 
 @media(max-width:900px){.cinematic-grid{grid-template-columns:minmax(0,1fr);gap:28px}.cinematic-hero{min-height:auto}.engineering-scene{max-width:640px;width:100%}.scene-viewport canvas{height:clamp(275px,58vw,405px)}}
 @media(max-width:650px){.evidence-grid{grid-template-columns:minmax(0,1fr)}.scene-tabs button{padding:11px 6px}.scene-tabs button span{font-size:.7rem}.scene-tabs button small{font-size:.58rem}.scene-heading{padding:12px;font-size:.63rem}.cinematic-hero{padding-top:104px}.hero-proof{gap:15px}.scene-viewport canvas{height:290px}.scene-hint{font-size:.58rem}}
 @media(prefers-reduced-motion:reduce){.project-card:hover,.evidence-card:hover{transform:none}.cinematic-copy{animation:none!important}.engineering-scene{animation:none!important}}
+
+.catalog-preview-note { display:block; color:var(--text-muted); font-size:.72rem; line-height:1.4; margin-bottom:8px; }
