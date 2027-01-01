@@ -64,7 +64,7 @@ const catalogCategories: Category[] = [
       {
         id: 'fraud-detection',
         title: 'Fraud Detection Dashboard',
-        description: 'Interactive Streamlit dashboard for financial fraud detection with real-time analytics, model explainability, and visual reporting.',
+        description: 'Streamlit fraud-detection dashboard prototype with analytics, model explainability, and reporting; operational detection accuracy is not verified.',
         tech: ['Python', 'Streamlit', 'Scikit-learn', 'Plotly'],
         github: 'https://github.com/JSR2406/Fraud-Detection-Dashboard-',
       },
@@ -101,7 +101,7 @@ const catalogCategories: Category[] = [
       {
         id: 'stock-prediction',
         title: 'Stock Prediction Dashboard',
-        description: 'AI stock prediction dashboard built with FastAPI and React, featuring real-time forecasting and portfolio analytics.',
+        description: 'Stock forecasting and portfolio analytics prototype using FastAPI and React. Not verified as a live forecasting or investment tool.',
         tech: ['Python', 'FastAPI', 'React', 'ML', 'Plotly'],
         github: 'https://github.com/JSR2406/stock-prediction-dashboard',
         live: 'https://stock-prediction-dashboard-iota.vercel.app',
@@ -109,7 +109,7 @@ const catalogCategories: Category[] = [
       {
         id: 'gcc-wealth',
         title: 'GCC Wealth Investment Platform',
-        description: 'AI-powered wealth management and investment analysis platform for GCC markets with portfolio optimization.',
+        description: 'Investment analytics prototype for GCC markets exploring portfolio optimization; not validated financial advice.',
         tech: ['Python', 'FastAPI', 'ML', 'Finance'],
         github: 'https://github.com/JSR2406/GCC-WEALTH-INVESTMENT-PLATFORM-',
         live: 'https://wealth-platform-user-app.vercel.app',
@@ -132,7 +132,7 @@ const catalogCategories: Category[] = [
       {
         id: 'health-predictor',
         title: 'HealthPredictor AI',
-        description: 'AI-powered health risk prediction platform analyzing patient data to provide early warning indicators and recommendations.',
+        description: 'Health-risk prediction prototype exploring ML classification; not clinically validated or intended for medical decisions.',
         tech: ['TypeScript', 'React', 'Python', 'ML', 'Healthcare'],
         github: 'https://github.com/JSR2406/Healthpredictor-AI-',
       },
@@ -250,7 +250,7 @@ const catalogCategories: Category[] = [
       {
         id: 'telemedicine',
         title: 'Telemedicine Healthcare System (SIH)',
-        description: 'Smart India Hackathon project — comprehensive telemedicine platform with video consultations and EHR management.',
+        description: 'Smart India Hackathon telemedicine workflow prototype exploring consultations and records. Live clinical service and privacy compliance were not verified.',
         tech: ['TypeScript', 'WebRTC', 'React', 'Healthcare'],
         github: 'https://github.com/JSR2406/Telemedicine-health-care-system-SIH-',
         featured: true,
@@ -258,7 +258,7 @@ const catalogCategories: Category[] = [
       {
         id: 'carbon-footprint',
         title: 'Carbon Footprint Dashboard',
-        description: 'Environmental impact tracker that visualizes carbon emissions, sets reduction goals, and suggests eco-friendly alternatives.',
+        description: 'Environmental dashboard prototype visualizing estimated emissions. Demo data and conversion factors are not verified campus measurement.',
         tech: ['JavaScript', 'React', 'Charts.js', 'API'],
         github: 'https://github.com/JSR2406/Carbon-footprint-dashboard-',
         live: 'https://dy-patil-carbon-dashboard.vercel.app',
@@ -270,13 +270,6 @@ const catalogCategories: Category[] = [
         tech: ['TypeScript', 'Chatbot', 'AI', 'React'],
         github: 'https://github.com/JSR2406/EXAM-SEATING-ARRANGEMENT-CHATBOT',
         live: 'https://exam-seating-chatbot.vercel.app',
-      },
-      {
-        id: 'student-query',
-        title: 'Student Query Chatbot',
-        description: 'Intelligent chatbot for handling student academic queries, FAQ resolution, and course guidance.',
-        tech: ['Chatbot', 'NLP', 'AI'],
-        github: 'https://github.com/JSR2406/Student-Query-Chatbot-',
       },
       {
         id: 'todo',
@@ -346,20 +339,11 @@ const catalogCategories: Category[] = [
         featured: true,
       },
       {
-        id: 'sambhav-2025',
-        title: 'SAMBHAV 3.0 – 2025',
-        description: 'Updated 2025 edition of the SAMBHAV hackathon submission with enhanced features and expanded scope.',
-        tech: ['Hackathon', 'Social Impact'],
-        github: 'https://github.com/JSR2406/SAMBHAV3-2025',
-        status: 'Source only',
-      },
-      {
         id: 'gdg-hackathon',
-        title: 'GDG Hackathon',
-        description: 'Google Developer Groups hackathon submission featuring an AI-powered solution for community challenges.',
+        title: 'Eco-Sync | GDG Hackathon',
+        description: 'Hackathon prototype exploring waste sorting and recycling workflows. Hosted functionality and image classification have not been verified.',
         tech: ['Python', 'Google AI', 'Hackathon'],
         github: 'https://github.com/JSR2406/GDG-Hackathon-',
-        live: 'https://finsight-v2-lime.vercel.app',
       },
     ],
   },
@@ -573,15 +557,25 @@ const currentProjects: (Project & { category: string })[] = [
 ];
 
 const updatedIds = new Set(currentProjects.map(project => project.id));
+export const featuredOrder = ["market-research-agent","is-sarthi","verifilm","gtm-engine","studydistill","orca-seasafety","roadguard","meetflow","skills-bridge","ventureos","zyloscore","spidoai"];
+
 export const categories = catalogCategories.map(category => ({
   ...category,
   projects: [
     ...currentProjects.filter(project => project.category === category.id),
     ...category.projects.filter(project => !updatedIds.has(project.id)).map(project => ({ ...project, featured: false })),
-  ],
+  ].map(project => ({ ...project, featured: featuredOrder.includes(project.id) })),
 }));
 export const allProjects = categories.flatMap(category => category.projects);
-const featuredOrder = ["market-research-agent","is-sarthi","verifilm","gtm-engine","studydistill","orca-seasafety","roadguard","meetflow","skills-bridge","ventureos","zyloscore","spidoai"];
-export const featuredProjects = featuredOrder.map(id => allProjects.find(project => project.id === id)!);
+export const featuredProjects = featuredOrder.flatMap(id => allProjects.filter(project => project.id === id));
+
+export function projectEvidence(project: Project): string {
+  if (project.status) return project.status;
+  return project.github ? 'Public source · prototype' : 'Portfolio entry';
+}
+
+export function previewEvidence(project: Project): string {
+  return project.demoRequiresSignIn ? 'Sign-in required' : 'Configured demo · availability not verified';
+}
 
 export const publicDemoCount = allProjects.filter(project => project.live && !project.demoRequiresSignIn).length;

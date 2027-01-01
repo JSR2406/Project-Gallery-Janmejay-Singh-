@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
-import { categories, featuredProjects, allProjects, publicDemoCount } from './data/projects';
+import { categories, featuredProjects, allProjects, publicDemoCount, projectEvidence, previewEvidence } from './data/projects';
 import EngineeringScene from './EngineeringScene';
 
 const LANG_COLORS: Record<string, string> = {
@@ -343,8 +343,7 @@ const EXPERIENCE = [
     "type": "Startup product development",
     "period": "Sep 2026 – Present",
     "work": [
-      "Co-developed and validated an AI product, from feature development to its first release.",
-      "Reached 100+ organic users in the first week."
+      "Co-developed and validated an AI product, from feature development to its first release."
     ]
   },
   {
@@ -667,7 +666,7 @@ export default function App() {
             {([
               ['featured', 'Featured', featuredProjects.length],
               ['all', 'All projects', allProjects.length],
-              ['demos', 'Public demos', publicDemoCount],
+              ['demos', 'Demo links', publicDemoCount],
               ['ai-ml', '🤖 AI & ML', categories.find(c => c.id === 'ai-ml')!.projects.length],
               ['web-apps', '🌐 Web Apps', categories.find(c => c.id === 'web-apps')!.projects.length],
               ['creative-3d', '✨ Creative 3D', categories.find(c => c.id === 'creative-3d')!.projects.length],
@@ -735,11 +734,11 @@ export default function App() {
                           {project.live && (
                             <button
                               className="card-link card-link-live"
-                              title="Open demo preview"
+                              title={previewEvidence(project)}
                               aria-label={`${project.demoRequiresSignIn ? 'Sign in to' : 'Preview'} ${project.title}`}
                               onClick={() => openPreview(project.title, project.live!)}
                             >
-                              <ExternalIcon /> <span className="card-link-label">{project.demoRequiresSignIn ? 'Sign in' : 'Demo'}</span>
+                              <ExternalIcon /> <span className="card-link-label">{project.demoRequiresSignIn ? 'Sign in' : 'Preview'}</span>
                             </button>
                           )}
                         </div>
@@ -747,6 +746,7 @@ export default function App() {
 
                       <div>
                         <h3 className="card-title">{project.title}</h3>
+                        {project.live && <small className="catalog-preview-note">{previewEvidence(project)}</small>}
                       </div>
 
                       <div className="card-desc">{project.description}</div>
@@ -765,7 +765,7 @@ export default function App() {
                       <div className="card-footer">
                         <div className="card-lang">
                           <div className="lang-dot" style={{ background: langColor }} />
-                          {project.status ?? (primaryLang || 'Project')}
+                          {projectEvidence(project)}
                         </div>
                         {project.stars ? (
                           <div className="card-stars">
