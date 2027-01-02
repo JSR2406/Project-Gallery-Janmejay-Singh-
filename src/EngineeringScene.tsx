@@ -16,24 +16,28 @@ export default function EngineeringScene({ onExplore }: { onExplore: (query: str
   const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [active, setActive] = useState(0);
   const [ready, setReady] = useState(true);
+  const redraw = useRef<() => void>(() => {});
   const pauseRef = useRef(paused);
   const activeRef = useRef(active);
-  useEffect(() => { pauseRef.current = paused; }, [paused]);
-  useEffect(() => { activeRef.current = active; }, [active]);
+  useEffect(() => { pauseRef.current = paused; redraw.current(); }, [paused]);
+  useEffect(() => { activeRef.current = active; redraw.current(); }, [active]);
   useEffect(() => {
     const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
+    const ctx = (() => { try { return canvas?.getContext('2d') ?? null; } catch { return null; } })();
     if (!canvas || !ctx) { setReady(false); return; }
     let width = 0, height = 0, frame = 0, last = 0, yaw = target.current.yaw, pitch = target.current.pitch, phase = 0, visible = true;
+    const schedule = () => { if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw); };
+    const stop = () => { if (frame) cancelAnimationFrame(frame); frame = 0; last = 0; };
+    redraw.current = schedule;
     const resize = () => {
       const box = canvas.getBoundingClientRect();
       width = box.width; height = box.height;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.max(1, Math.round(width * dpr)); canvas.height = Math.max(1, Math.round(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      schedule();
     };
-    const ro = new ResizeObserver(resize); ro.observe(canvas); resize();
-    const io = new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting ?? true; }); io.observe(canvas);
+
     const project = (v: Vec): Projected => {
       const c = Math.cos(yaw), s = Math.sin(yaw), p = Math.cos(pitch), q = Math.sin(pitch);
       const x = v[0] * c + v[2] * s, z0 = -v[0] * s + v[2] * c;
@@ -58,9 +62,9 @@ export default function EngineeringScene({ onExplore }: { onExplore: (query: str
       }
     };
     const draw = (now: number) => {
+      frame = 0;
       const dt = last ? Math.min((now - last) / 1000, .04) : 0; last = now;
-      frame = requestAnimationFrame(draw);
-      if (!visible || width <= 0 || height <= 0) return;
+      if (!visible || document.hidden || width <= 0 || height <= 0) { last = 0; return; }
       if (!pauseRef.current && !target.current.dragging) { target.current.yaw += dt * .16; phase += dt; }
       yaw += (target.current.yaw - yaw) * (pauseRef.current ? 1 : .12);
       pitch += (target.current.pitch - pitch) * (pauseRef.current ? 1 : .12);
@@ -85,25 +89,39 @@ export default function EngineeringScene({ onExplore }: { onExplore: (query: str
         const p=project(center); ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fillStyle=MODULES[i].color;ctx.fill();
       });
       const p=project([0,0,0]);ctx.fillStyle='#e7fffa';ctx.textAlign='center';ctx.font='600 12px monospace';ctx.fillText('AI CORE',p.x,p.y+4);
+      if (!pauseRef.current) schedule(); else last = 0;
     };
-    frame=requestAnimationFrame(draw);
-    return () => { cancelAnimationFrame(frame);ro.disconnect();io.disconnect(); };
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(resize) : null;
+    ro?.observe(canvas);
+    if (!ro) window.addEventListener('resize', resize);
+    const io = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
+      visible = entries[0]?.isIntersecting ?? true;
+      if (!visible) stop(); else schedule();
+    }) : null;
+    io?.observe(canvas);
+    const visibility = () => { if (document.hidden) stop(); else schedule(); };
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const motionChange = (e: MediaQueryListEvent) => { if (e.matches) setPaused(true); };
+    reduced.addEventListener?.('change', motionChange);
+    document.addEventListener('visibilitychange', visibility);
+    resize();
+    return () => { stop(); redraw.current = () => {}; ro?.disconnect(); io?.disconnect(); window.removeEventListener('resize', resize); document.removeEventListener('visibilitychange', visibility); reduced.removeEventListener?.('change', motionChange); };
   }, []);
-  const reset=()=>{target.current.yaw=-.55;target.current.pitch=-.34;};
+  const reset=()=>{target.current.yaw=-.55;target.current.pitch=-.34;redraw.current();};
   return (
     <div className="engineering-scene">
       <div className="scene-heading"><span>ENGINEERING LAB</span><span className="scene-live"><span/> INTERACTIVE 3D</span></div>
       <div className="scene-viewport">
         <canvas ref={canvasRef} role="img" aria-label="Interactive three-dimensional diagram of agent systems, retrieval and model evaluation"
-          tabIndex={0}
+          tabIndex={ready ? 0 : -1} aria-hidden={!ready}
           onPointerDown={e=>{target.current.dragging=true;target.current.x=e.clientX;target.current.y=e.clientY;e.currentTarget.setPointerCapture(e.pointerId);}}
-          onPointerMove={e=>{if(!target.current.dragging)return;target.current.yaw+=(e.clientX-target.current.x)*.012;target.current.pitch=Math.max(-1.2,Math.min(1.2,target.current.pitch+(e.clientY-target.current.y)*.009));target.current.x=e.clientX;target.current.y=e.clientY;}}
+          onPointerMove={e=>{if(!target.current.dragging)return;target.current.yaw+=(e.clientX-target.current.x)*.012;target.current.pitch=Math.max(-1.2,Math.min(1.2,target.current.pitch+(e.clientY-target.current.y)*.009));target.current.x=e.clientX;target.current.y=e.clientY;redraw.current();}}
           onPointerUp={()=>{target.current.dragging=false;}} onPointerCancel={()=>{target.current.dragging=false;}} onLostPointerCapture={()=>{target.current.dragging=false;}}
-          onKeyDown={e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();if(e.key==='ArrowLeft')target.current.yaw-=.2;if(e.key==='ArrowRight')target.current.yaw+=.2;if(e.key==='ArrowUp')target.current.pitch=Math.max(-1.2,target.current.pitch-.15);if(e.key==='ArrowDown')target.current.pitch=Math.min(1.2,target.current.pitch+.15);}}}
+          onKeyDown={e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();if(e.key==='ArrowLeft')target.current.yaw-=.2;if(e.key==='ArrowRight')target.current.yaw+=.2;if(e.key==='ArrowUp')target.current.pitch=Math.max(-1.2,target.current.pitch-.15);if(e.key==='ArrowDown')target.current.pitch=Math.min(1.2,target.current.pitch+.15);redraw.current();}}}
         />
         {!ready && <div className="scene-fallback">Agent systems · Retrieval · Model evaluation</div>}
-        <div className="scene-hint">Drag or use arrow keys to rotate</div>
-        <div className="scene-controls"><button onClick={()=>setPaused(v=>!v)} aria-pressed={paused}>{paused?'Play':'Pause'}</button><button onClick={reset}>Reset</button></div>
+        {ready && <div className="scene-hint">Drag or use arrow keys to rotate</div>}
+        {ready && <div className="scene-controls"><button onClick={()=>setPaused(v=>!v)} aria-pressed={paused}>{paused?'Play':'Pause'}</button><button onClick={reset}>Reset</button></div>}
       </div>
       <div className="scene-tabs" aria-label="Engineering domains">
         {MODULES.map((m,i)=><button key={m.title} aria-pressed={active===i} onClick={()=>setActive(i)} style={{'--module-color':m.color} as CSSProperties}><span>{m.title}</span><small>{m.subtitle}</small></button>)}

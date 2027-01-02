@@ -30,3 +30,15 @@ npm run dev
 | [src/index.css](src/index.css) | Responsive design and visual system |
 
 Private prototypes are explicitly labeled; source links are included only where public. Demo functionality may require provider configuration.
+
+### Catalog integrity
+
+The catalog distinguishes public source, local validation, private prototype, and industry/product work. Configured demo links are not evidence of current uptime or a working backend; sign-in links are distinct from other previews. The GDG entry is Eco-Sync; its former unrelated demo link has been removed. Empty source repositories are not advertised as completed projects. Source links in this snapshot were checked against the public repository inventory on 2027-01-01.
+
+Run `npm test`, `npm run lint`, and `npm run build` offline after dependency installation. The test allowlist in `tests/public-sources.json` is an intentionally separate, public-only inventory snapshot; recheck visibility and ownership before adding or changing a URL. Tests validate structural integrity, not live deployment, customer numbers, model efficacy or actual privacy compliance.
+
+The Canvas pauses animation when off-screen, when the tab is hidden, and when the Pause control or reduced-motion preference is active. Keyboard controls and text fallback are retained. Browser/device performance and accessibility still require manual verification.
+
+### Engineering case study
+
+- [VentureOS: source-grounded founder opportunity planning](docs/case-studies/VENTUREOS.md) — dated hosted reviewer evidence and limitations; no private source or credentials.
