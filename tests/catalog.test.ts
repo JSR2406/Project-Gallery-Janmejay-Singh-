@@ -51,3 +51,14 @@ test('empty repositories and unsupported user count not advertised', () => {
   assert.ok(!app.includes('100+ organic users'));
   assert.ok(!app.includes('finsight-v2-lime'));
 });
+
+test('VentureOS and SkillsBridge catalogue evidence is specific and bounded', () => {
+  const venture = allProjects.find(p => p.id === 'ventureos')!;
+  const skills = allProjects.find(p => p.id === 'skills-bridge')!;
+  assert.match(venture.description, /50 programme records/);
+  assert.match(venture.description, /current calls are not confirmed/);
+  assert.ok(venture.tech.includes('PostgreSQL') && venture.tech.includes('LSA'));
+  assert.ok(!venture.tech.includes('Next.js') && !venture.tech.includes('MiniLM'));
+  assert.ok(!venture.live && !venture.github);
+  assert.match(skills.description, /2nd position at DevFusion, IIT Bombay/);
+});
