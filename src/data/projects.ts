@@ -417,7 +417,7 @@ const currentProjects: (Project & { category: string })[] = [
     "id": "skills-bridge",
     "title": "SkillsBridge | Mentorship Platform",
     "status": "Public source",
-    "description": "A mentorship and peer-learning platform for mentor discovery, scheduling, and video sessions. Top 10 finalist at DevFusion with SkillsBridge.",
+    "description": "A mentorship and peer-learning platform for mentor discovery, scheduling, and video sessions. SkillsBridge secured 2nd position at DevFusion, IIT Bombay.",
     "tech": [
       "TypeScript",
       "Next.js",
@@ -452,14 +452,14 @@ const currentProjects: (Project & { category: string })[] = [
     "id": "ventureos",
     "title": "VentureOS | Startup Intelligence",
     "status": "Private prototype",
-    "description": "A research workspace that matches founder questions with public economic data and support programmes. Uses in-memory hybrid retrieval and returns source-linked recommendations.",
+    "description": "Source-linked founder workspace: 50 programme records, eligibility and uncertainty checks, and account-scoped application tracking. Invitation-only reviewer preview verified 2 Jan 2027; current calls are not confirmed.",
     "tech": [
       "Python",
       "FastAPI",
-      "LangGraph",
       "TF-IDF",
-      "MiniLM",
-      "Next.js"
+      "LSA",
+      "PostgreSQL",
+      "JavaScript"
     ],
     "featured": true,
     "category": "ai-ml"
