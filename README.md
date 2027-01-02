@@ -38,3 +38,7 @@ The catalog distinguishes public source, local validation, private prototype, an
 Run `npm test`, `npm run lint`, and `npm run build` offline after dependency installation. The test allowlist in `tests/public-sources.json` is an intentionally separate, public-only inventory snapshot; recheck visibility and ownership before adding or changing a URL. Tests validate structural integrity, not live deployment, customer numbers, model efficacy or actual privacy compliance.
 
 The Canvas pauses animation when off-screen, when the tab is hidden, and when the Pause control or reduced-motion preference is active. Keyboard controls and text fallback are retained. Browser/device performance and accessibility still require manual verification.
+
+### Engineering case study
+
+- [VentureOS: source-grounded founder opportunity planning](docs/case-studies/VENTUREOS.md) — dated hosted reviewer evidence and limitations; no private source or credentials.
